@@ -1,0 +1,36 @@
+Table 2. N1 baseline comparison
+===============================
+
+| Method | Runs found / total | Median duration (s) | TTF median [min, max] (s) | Oracle hits/hour median [min, max] | Dominant fault classes |
+|---|---|---|---|---|---|
+| CAN-only | 0/6 | 122.73 | censored | 0 [0, 0] | none |
+| DoIP-only | 0/6 | 123.58 | censored | 0 [0, 0] | none |
+| PeachFusion | 6/6 | 303.59 | 1.87 [1.50, 2.55] | 60.5k [59.1k, 93.0k] | F2, F4 |
+
+Note: N1 is the main effectiveness comparison. Baseline runs are right-censored when no oracle detection occurs within the campaign budget.
+
+Table 3. N1 artifact richness
+=============================
+
+| Method | Median event rows | Median evidence rows | Median state-trace rows | PCAP availability |
+|---|---|---|---|---|
+| CAN-only | 15.9k | 0.0 | 15.9k | no Ethernet PCAP |
+| DoIP-only | 9.6k | 0.0 | 9.6k | yes |
+| PeachFusion | 30.6k | 10.2k | 30.6k | yes |
+
+Note: evidence-row counts characterize artifact volume and diagnostic richness; they are not a separate discovery metric.
+
+Table 4. N2 ablation summary
+============================
+
+| Mode | Runs found / total | Median duration (s) | Observed positive fault profile | Interpretation |
+|---|---|---|---|---|
+| full | 0/1 | 1803.81 | none | clean negative control |
+| full_reference | 0/5 | 1803.71 | none | clean negative control |
+| no_cross_triggers | 0/5 | 1803.65 | none | cross-bus triggering removed |
+| no_oracle | 0/5 | 1803.68 | none | detection disabled |
+| no_state | 1/1 | 1803.74 | F1, F2 | exploratory evidence: removing state constraints enables contradictions |
+| no_timing_fuzz | 1/6 | 1803.73 | F3 | exploratory evidence only; not stable across seeds |
+| single_bus | 1/1 | 1803.36 | F2, F4 | constrained execution can still produce partial desynchronization |
+
+Note: the N2 table should be interpreted as exploratory causal evidence. Some positive modes are not yet uniformly replicated across seeds.
